@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Pliego Listo",
+    "slug": "pliego-listo",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "android": { "package": "dev.giansandoval.pliegolisto" },
+    "ios": {
+      "bundleIdentifier": "dev.giansandoval.pliegolisto",
+      "supportsTablet": true
+    },
+    "web": { "bundler": "metro" }
+  }
+}

@@ -1,0 +1,33 @@
+name: React Native CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  react-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npx prettier --check App.tsx index.ts src test tool
+      - name: Lint TypeScript and React hooks when configured
+        if: hashFiles('tool/eslint.config.mjs') != ''
+        run: npx eslint --config tool/eslint.config.mjs App.tsx src test tool/integration.ts
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npx tsc --noEmit
+      - run: npx expo install --check
+      - run: npx jest --ci --coverage --runInBand
+      - run: npx expo export --platform android
+      - run: python3 scripts/run_mobilelab_checks.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-expo-bundle
+          path: dist/
+          if-no-files-found: error
