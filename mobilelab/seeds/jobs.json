@@ -1,0 +1,41 @@
+[
+  {
+    "id": "demo-1",
+    "title": "Mermelada de mango",
+    "format": "A4",
+    "widthMm": 60,
+    "heightMm": 40,
+    "edgeMm": 8,
+    "spaceMm": 3,
+    "units": 38,
+    "pattern": "Flexible",
+    "finishedSheets": 0,
+    "modifiedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "id": "demo-2",
+    "title": "Tarjetas del taller",
+    "format": "A4",
+    "widthMm": 90,
+    "heightMm": 50,
+    "edgeMm": 8,
+    "spaceMm": 3,
+    "units": 25,
+    "pattern": "Sin giro",
+    "finishedSheets": 1,
+    "modifiedAt": "2026-12-19T16:10:00.000Z"
+  },
+  {
+    "id": "demo-3",
+    "title": "Café de altura",
+    "format": "A4",
+    "widthMm": 50,
+    "heightMm": 30,
+    "edgeMm": 8,
+    "spaceMm": 3,
+    "units": 55,
+    "pattern": "Flexible",
+    "finishedSheets": 2,
+    "modifiedAt": "2026-12-18T11:30:00.000Z"
+  }
+]

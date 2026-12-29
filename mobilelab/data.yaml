@@ -1,0 +1,6 @@
+schema_version: 1
+resources:
+  jobs:
+    path: /api/jobs
+    id: id
+    seed: seeds/jobs.json
