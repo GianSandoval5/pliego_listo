@@ -23,6 +23,17 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npx tsc --noEmit
       - run: npx expo install --check
+      - name: Verify Expo Android fingerprint
+        run: |
+          node <<'JS'
+          const { createFingerprintAsync } = require('@expo/fingerprint')
+          createFingerprintAsync(process.cwd(), { platforms: ['android'] }).then(result => {
+            if (!result.hash || !result.sources.length) throw new Error('Missing Android fingerprint')
+          }).catch(error => {
+            console.error(error)
+            process.exitCode = 1
+          })
+          JS
       - run: npx jest --ci --coverage --runInBand
       - run: npx expo export --platform android
       - run: python3 scripts/run_mobilelab_checks.py .

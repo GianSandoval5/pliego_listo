@@ -51,7 +51,7 @@ La interfaz adapta filas y controles al ancho disponible. Los campos tienen etiq
 ### Herramientas
 
 - [Node.js](https://nodejs.org/) 24.24.0 y npm 11.21.3 usados en desarrollo. CI usa Node 22 actualizado, compatible con la versión de Expo declarada. Python 3.10+ para integración y la vista web local.
-- [Expo SDK 58](https://docs.expo.dev/), paquete Expo 58.1.4, React Native 0.88.2, React 19.3.0 y TypeScript 6.0.3. Dependencias en [package.json](package.json) y resoluciones en [package-lock.json](package-lock.json).
+- [Expo SDK 58](https://docs.expo.dev/), paquete Expo 58.1.5, React Native 0.88.2, React 19.3.0 y TypeScript 6.0.3. Dependencias en [package.json](package.json) y resoluciones en [package-lock.json](package-lock.json).
 - [MobileLab 1.1.0](https://github.com/GianSandoval5/MobileLab/releases/tag/v1.1.0) en la computadora. Para móvil usa Expo Go compatible con SDK 58 o un cliente de desarrollo compatible, un emulador Android o un simulador iOS en macOS.
 
 Abre una terminal en la carpeta donde guardas tus proyectos y clona el repositorio. Ejecuta el resto de los comandos en la raíz del proyecto, donde está [App.tsx](App.tsx).
@@ -183,7 +183,7 @@ La exportación de Android produce un **bundle JavaScript compilado para Hermes*
 
 El cálculo enumera filas o columnas de orientación uniforme por banda y conserva la mejor capacidad encontrada. No prueba todas las combinaciones geométricas posibles. Cada pedido usa un solo rectángulo. El SVG omite arte, sangrado y calibración de impresora. Imprime al 100 % sin ajuste y mide una pieza antes de producir el lote. La escala física y el diálogo de compartir en hardware quedan por validar.
 
-El taller está pensado para una persona. No hay sincronización fuera de línea, resolución de conflictos ni protección de acceso en la red local. En la auditoría inicial, npm señaló tres entradas moderadas en la cadena de `minimatch`, `@expo/fingerprint` y `expo`. Revisa el informe vigente antes de distribuir.
+El taller está pensado para una persona. No hay sincronización fuera de línea, resolución de conflictos ni protección de acceso en la red local. Para mantener el SDK 58, [package.json](package.json) fija `minimatch` 11.0.19 solo para `@expo/fingerprint`. Al actualizar Expo, comprueba si ese ajuste sigue siendo necesario. El control de CI audita las dependencias de producción. Usa `npm audit` para revisar también las herramientas de desarrollo.
 
 - [ ] Perfiles de márgenes por impresora y hoja de calibración.
 - [ ] Exportación de pedidos completos en PDF multipágina.
